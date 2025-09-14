@@ -23,6 +23,15 @@ class ItemsInLineField extends StatelessWidget {
       ),
       onChanged: (val) {
         int parsed = int.tryParse(val) ?? c.data.itemsInLine.value;
+        if (parsed > 15) {
+          Get.snackbar(
+            'Error',
+            'Maximum value allowed is 15',
+            snackPosition: SnackPosition.TOP,
+            duration: const Duration(seconds: 3),
+          );
+          return;
+        }
         c.data.itemsInLine.value = parsed.clamp(1, 15);
       },
     );

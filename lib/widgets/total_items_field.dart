@@ -22,6 +22,16 @@ class TotalItemsField extends StatelessWidget {
       ),
       onChanged: (val) {
         int parsed = int.tryParse(val) ?? c.data.totalItems.value;
+        if (parsed > 30) {
+          Get.snackbar(
+            'Error',
+            'Maximum value allowed is 30',
+            snackPosition: SnackPosition.TOP,
+            duration: const Duration(seconds: 3),
+          );
+
+          return;
+        }
         final clamped = parsed.clamp(0, 30);
         c.data.totalItems.value = clamped;
         if (c.data.currentIndex.value >= clamped) {
